@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justice Sweet Bakery | Fresh Baked Goods</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div class="auth-modal" id="loginModal">
+        <div class="auth-content">
+            <div class="auth-header">
+                <div class="logo">
+                    <i class="fas fa-balance-scale"></i>
+                    <h2>Justice Sweet Bakery</h2>
+                </div>
+                <p>Login to order our sweet justice!</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                
+                <div class="auth-links">
+                    <p>New customer? <a href="#" id="showRegister">Register here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="auth-modal" id="registerModal" style="display: none;">
+        <div class="auth-content">
+            <div class="auth-header">
+                <div class="logo">
+                    <i class="fas fa-balance-scale"></i>
+                    <h2>Join Justice Sweet Bakery</h2>
+                </div>
+                <p>Create account for sweet rewards!</p>
+            </div>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="regName" placeholder="Justice Yenpaab" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="regEmail" placeholder="you@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPhone"><i class="fas fa-phone"></i> Phone Number</label>
+                    <input type="tel" id="regPhone" placeholder="(233) 557-941-567" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="regPassword" placeholder="••••••••" required>
+                    <small>At least 6 characters</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regConfirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+                
+                <div class="auth-links">
+                    <p>Already have account? <a href="#" id="showLogin">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Website (Hidden until login) -->
+    <div id="mainWebsite" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-balance-scale"></i>
+                <div>
+                    <h1>Justice Sweet Bakery</h1>
+                    <p class="tagline">Where every bite is a sweet justice!</p>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">Customer</span>
+                </div>
+                <div class="cart" id="cartIcon">
+                    <i class="fas fa-gavel"></i>
+                    <span id="cartCount">0</span>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Sweet Justice is Served Fresh Daily!</h2>
+                <p>Experience the fairest baked goods in town. Every treat is a verdict of deliciousness!</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <i class="fas fa-clock"></i>
+                        <span>Fresh Daily</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-star"></i>
+                        <span>5-Star Rated</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-truck"></i>
+                        <span>Fast Delivery</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products">
+            <h2><i class="fas fa-gavel"></i> Our Sweet Verdicts</h2>
+            <p class="section-subtitle">Choose from our baked-approved delicacies</p>
+            
+            <div class="product-grid" id="productGrid">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section class="cart-section">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-basket"></i> Your Order Docket</h3>
+                <button class="clear-cart" id="clearCart">Clear All</button>
+            </div>
+            
+            <div class="cart-container">
+                <div id="cartItems" class="cart-items">
+                    <!-- Cart items loaded by JavaScript -->
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="summary-details">
+                        <p>Subtotal: <span>$<span id="subtotal">0.00</span></span></p>
+                        <p>Delivery: <span>$<span id="delivery">3.99</span></span></p>
+                        <p class="total">Total: <span>$<span id="totalAmount">3.99</span></span></p>
+                    </div>
+                    
+                    <button id="checkoutBtn" class="checkout-btn">
+                        <i class="fas fa-gavel"></i> Deliver Justice!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Modal -->
+        <div class="modal" id="checkoutModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-gavel"></i> Finalize Your Order</h3>
+                    <button class="close">&times;</button>
+                </div>
+                
+                <form id="orderForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" rows="2" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="instructions">Special Instructions</label>
+                        <textarea id="instructions" rows="2" placeholder="Any special requests or dietary restrictions..."></textarea>
+                    </div>
+                    
+                    <div class="order-review">
+                        <h4>Order Summary</h4>
+                        <div id="orderReview"></div>
+                    </div>
+                    
+                    <button type="submit" class="submit-order-btn">
+                        <i class="fas fa-paper-plane"></i> Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Justice Sweet Bakery</h3>
+                </div>
+                
+                <div class="footer-info">
+                    <p><i class="fas fa-clock"></i> Open: 6am - 9pm Daily</p>
+                    <p><i class="fas fa-phone"></i> (233) 123-JUSTICE</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Main Station, Bunkpurugu</p>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <p class="copyright">&copy; 2026 Justice Sweet Bakery. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
